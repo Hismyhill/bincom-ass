@@ -2,6 +2,7 @@
 # Generated script solving the requested tasks.
 from collections import Counter
 import random
+import psycopg2
 
 days = {'MONDAY': 'GREEN, YELLOW, GREEN, BROWN, BLUE, PINK, BLUE, YELLOW, ORANGE, CREAM, ORANGE, RED, WHITE, BLUE, WHITE, BLUE, BLUE, BLUE, GREEN', 'TUESDAY': 'ARSH, BROWN, GREEN, BROWN, BLUE, BLUE, BLEW, PINK, PINK, ORANGE, ORANGE, RED, WHITE, BLUE, WHITE, WHITE, BLUE, BLUE, BLUE', 'WEDNESDAY': 'GREEN, YELLOW, GREEN, BROWN, BLUE, PINK, RED, YELLOW, ORANGE, RED, ORANGE, RED, BLUE, BLUE, WHITE, BLUE, BLUE, WHITE, WHITE', 'THURSDAY': 'BLUE, BLUE, GREEN, WHITE, BLUE, BROWN, PINK, YELLOW, ORANGE, CREAM, ORANGE, RED, WHITE, BLUE, WHITE, BLUE, BLUE, BLUE, GREEN', 'FRIDAY': 'GREEN, WHITE, GREEN, BROWN, BLUE, BLUE, BLACK, WHITE, ORANGE, RED, RED, RED, WHITE, BLUE, WHITE, BLUE, BLUE, BLUE, WHITE'}
 
@@ -100,7 +101,6 @@ def save_freqs_to_postgres(freq_dict, conn_params):
     conn_params example: { 'host':'localhost','port':5432,'dbname':'mydb','user':'user','password':'pw' }
     Requires: pip install psycopg2-binary
     """
-    import psycopg2
     conn = psycopg2.connect(**conn_params)
     cur = conn.cursor()
     cur.execute("""CREATE TABLE IF NOT EXISTS color_freqs (color TEXT PRIMARY KEY, frequency INTEGER NOT NULL)""")
